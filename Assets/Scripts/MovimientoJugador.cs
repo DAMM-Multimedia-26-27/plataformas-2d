@@ -18,6 +18,7 @@ public class MovimientoJugador : MonoBehaviour
     bool saltando;
     Vector2 knockBack;
     int vidaRestante;
+    float kbTimer;
     // Start is called before the first frame update
     void Start()
     {
@@ -38,6 +39,7 @@ public class MovimientoJugador : MonoBehaviour
         //EstaEnElSuelo();
         ActualizarAnim();
         LeerAtaque();
+        if (kbTimer > 0) kbTimer -= Time.deltaTime;
     }
 
     void ActualizarAnim()
@@ -122,7 +124,8 @@ public class MovimientoJugador : MonoBehaviour
         //Vector3 posNueva = transform.position + movimiento * Time.fixedDeltaTime * velocidad;
         //cuerpo.MovePosition(posNueva);
 
-        cuerpo.velocity = new Vector2(movimiento.x * velocidad, cuerpo.velocity.y);
+
+        if (kbTimer <= 0) cuerpo.velocity = new Vector2(movimiento.x * velocidad, cuerpo.velocity.y);
         if (saltando)
         {
             cuerpo.AddForce(Vector2.up * fuerzaSalto); // QUE SALTE
@@ -130,7 +133,8 @@ public class MovimientoJugador : MonoBehaviour
         }
         if (knockBack != Vector2.zero)
         {
-            cuerpo.AddForce(knockBack);
+            cuerpo.AddForce(knockBack, ForceMode2D.Impulse);
+            kbTimer = .5f;
             knockBack = Vector2.zero;
         }
     }
@@ -166,7 +170,7 @@ public class MovimientoJugador : MonoBehaviour
         if (vidaRestante <= 0) Destroy(gameObject);
         Vector2 direccionAtaque = ((Vector2) transform.position) - posEnemigo;
         direccionAtaque.Normalize();
-        knockBack = direccionAtaque * 250 + 100 * Vector2.up;
+        knockBack = direccionAtaque * 5 + 2 * Vector2.up;
     }
 
     void OnMouseDrag()
