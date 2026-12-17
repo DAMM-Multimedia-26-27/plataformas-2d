@@ -9,6 +9,7 @@ public class Goblin : MonoBehaviour, IGolpeable
     public float distanciaAtaque;
     public LayerMask capaJugador;
     public int vidaMax;
+    public int exp;
 
     float temporizador;
     int direccion;
@@ -126,6 +127,10 @@ public class Goblin : MonoBehaviour, IGolpeable
     {
         vida -= danno;
         Debug.Log("Goblin vida: " + vida);
-        if (vida < 0) Destroy(gameObject);
+        if (vida < 0) 
+        {
+            GameManagerSingleton.Instance.EnemigoEliminado(exp);
+            Destroy(gameObject);
+        }
     }
 }

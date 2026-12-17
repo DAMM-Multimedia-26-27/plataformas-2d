@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 1849360884827930063}
   m_Layer: 3
   m_Name: Personaje
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -184,6 +184,9 @@ MonoBehaviour:
     m_Bits: 64
   holis: {fileID: 0}
   polvoSalto: {fileID: 4729698694060195454}
+  isHit:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!95 &1849360884827930063
 Animator:
   serializedVersion: 5

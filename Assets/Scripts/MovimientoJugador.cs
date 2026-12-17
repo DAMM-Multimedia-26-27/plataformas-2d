@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class MovimientoJugador : MonoBehaviour
 {
@@ -11,6 +12,9 @@ public class MovimientoJugador : MonoBehaviour
     public GameObject holis;
     public GameObject polvoSalto;
 
+    [HideInInspector]
+    public UnityEvent<int> isHit;
+
     Vector3 movimiento;
     Rigidbody2D cuerpo;
     SpriteRenderer sprite;
@@ -22,12 +26,16 @@ public class MovimientoJugador : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        GameManagerSingleton.Instance.InitPlayer(gameObject);
         knockBack = Vector2.zero;
         vidaRestante = vidaMax;
         movimiento = new Vector3();
         cuerpo = GetComponent<Rigidbody2D>();
         sprite = GetComponent<SpriteRenderer>();
         anim = GetComponent<Animator>();
+        if (isHit == null) isHit = new UnityEvent<int>();
+        isHit.Invoke(vidaRestante);
+        GameManagerSingleton.Instance.levelUp.AddListener(OnLevelUp);
     }
 
     // Update is called once per frame
@@ -166,6 +174,7 @@ public class MovimientoJugador : MonoBehaviour
     public void RecibeDanno(int cuanto, Vector2 posEnemigo)
     {
         vidaRestante -= cuanto;
+        isHit.Invoke(vidaRestante);
         Debug.Log("Ouch!! Vida restante: " + vidaRestante);
         if (vidaRestante <= 0) Destroy(gameObject);
         Vector2 direccionAtaque = ((Vector2) transform.position) - posEnemigo;
@@ -177,6 +186,12 @@ public class MovimientoJugador : MonoBehaviour
     {
         Vector3 mouseWP = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         gameObject.transform.position = new Vector3(mouseWP.x, mouseWP.y, gameObject.transform.position.z);
+    }
 
+    void OnLevelUp()
+    {
+        GameManagerSingleton.Instance.InitPlayer(gameObject);
+        vidaRestante = vidaMax;
+        isHit.Invoke(vidaRestante);
     }
 }
