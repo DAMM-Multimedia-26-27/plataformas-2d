@@ -37,25 +37,27 @@ public class GameManagerSingleton : MonoBehaviour
     public GameObject spawn;
     public GameObject finish;
     [HideInInspector]
-    public UnityEvent finalizarNivel;
-    public UnityEvent levelUp;
+    public UnityEvent finalizarNivel, levelUp;
+    
     private int nivelPersonaje;
     private int enemigosEliminados;
 
     void Awake()
     {
-        if (instance == null)
-        {
-            instance = this;
-            DontDestroyOnLoad(gameObject);
-        } 
-        else
-        {
-            Destroy(gameObject);
-        }
+        // if (instance == null)
+        // {
+        //     instance = this;
+        //     DontDestroyOnLoad(gameObject);
+        // } 
+        // else
+        // {
+        //     Destroy(gameObject);
+        // }
         nivelPersonaje = 1;
         if (finalizarNivel == null) finalizarNivel = new UnityEvent();
         if (levelUp == null) levelUp = new UnityEvent();
+        Debug.Log("Howdy");
+        NewScene();
     }
 
     // Start is called before the first frame update
