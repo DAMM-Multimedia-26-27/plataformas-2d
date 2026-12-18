@@ -24,6 +24,7 @@ public class MovimientoJugador : MonoBehaviour
     {
         knockBack = Vector2.zero;
         vidaRestante = vidaMax;
+        GameManager.Instance.SetVida(vidaRestante);
         movimiento = new Vector3();
         cuerpo = GetComponent<Rigidbody2D>();
         sprite = GetComponent<SpriteRenderer>();
@@ -166,7 +167,8 @@ public class MovimientoJugador : MonoBehaviour
     public void RecibeDanno(int cuanto, Vector2 posEnemigo)
     {
         vidaRestante -= cuanto;
-        Debug.Log("Ouch!! Vida restante: " + vidaRestante);
+        // Debug.Log("Ouch!! Vida restante: " + vidaRestante);
+        GameManager.Instance.SetVida(vidaRestante);
         if (vidaRestante <= 0) Destroy(gameObject);
         Vector2 direccionAtaque = ((Vector2) transform.position) - posEnemigo;
         direccionAtaque.Normalize();

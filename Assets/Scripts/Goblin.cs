@@ -28,6 +28,7 @@ public class Goblin : MonoBehaviour, IGolpeable
         sprite = GetComponent<SpriteRenderer>();
         cuerpo = GetComponent<Rigidbody2D>();
         vida = vidaMax;
+        GameManager.Instance.Prueba();
     }
 
     // Update is called once per frame
