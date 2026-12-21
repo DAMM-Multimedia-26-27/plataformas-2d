@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class MovimientoJugador : MonoBehaviour
 {
@@ -19,6 +20,9 @@ public class MovimientoJugador : MonoBehaviour
     Vector2 knockBack;
     int vidaRestante;
     float kbTimer;
+    InputAction accionMoverse;
+    InputAction accionSaltar;
+    InputAction accionAtacar;
     // Start is called before the first frame update
     void Start()
     {
@@ -29,6 +33,9 @@ public class MovimientoJugador : MonoBehaviour
         cuerpo = GetComponent<Rigidbody2D>();
         sprite = GetComponent<SpriteRenderer>();
         anim = GetComponent<Animator>();
+        accionMoverse = InputSystem.actions.FindAction("Move");
+        accionSaltar = InputSystem.actions.FindAction("Jump");
+        accionAtacar = InputSystem.actions.FindAction("Attack");
     }
 
     // Update is called once per frame
@@ -79,7 +86,8 @@ public class MovimientoJugador : MonoBehaviour
 
     private void LeerSalto()
     {
-        if (Input.GetKeyDown(KeyCode.Space) && !saltando && EstaEnElSuelo())
+        // if (Input.GetKeyDown(KeyCode.Space) && !saltando && EstaEnElSuelo())
+        if (accionSaltar.WasPressedThisFrame() && !saltando && EstaEnElSuelo())
         {
             polvoSalto.transform.position = transform.position;
             saltando = true;
@@ -89,7 +97,7 @@ public class MovimientoJugador : MonoBehaviour
 
     private void LeerAtaque()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (accionAtacar.WasPressedThisFrame())
         {
             anim.SetTrigger("Atacando");
         }
@@ -101,20 +109,21 @@ public class MovimientoJugador : MonoBehaviour
 
     private void LeerMovimiento()
     {
-        if (Input.GetKey(KeyCode.A))
-        {
-            // Izquierda
-            movimiento = Vector3.left;
-        }
-        else if (Input.GetKey(KeyCode.D))
-        {
-            // Derecha
-            movimiento = Vector3.right;
-        }
-        else
-        {
-            movimiento = new Vector3();
-        }
+        // if (Input.GetKey(KeyCode.A))
+        // {
+        //     // Izquierda
+        //     movimiento = Vector3.left;
+        // }
+        // else if (Input.GetKey(KeyCode.D))
+        // {
+        //     // Derecha
+        //     movimiento = Vector3.right;
+        // }
+        // else
+        // {
+        //     movimiento = new Vector3();
+        // }
+        movimiento = accionMoverse.ReadValue<Vector2>();
 
 //        Debug.Log(Input.mousePosition);
     }

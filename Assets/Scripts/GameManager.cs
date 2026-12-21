@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
@@ -25,6 +26,8 @@ public class GameManager : MonoBehaviour
     }
 
     public UnityEvent<int> vidaCambio;
+    InputAction accionPausa;
+    bool pausado;
 
     // Awake is called before the first frame update
     void Awake()
@@ -41,10 +44,26 @@ public class GameManager : MonoBehaviour
         if (instance.vidaCambio == null) instance.vidaCambio = new UnityEvent<int>();
     }
 
+    void Start()
+    {
+        accionPausa = InputSystem.actions.FindAction("Pause");
+    }
+
     // Update is called once per frame
     void Update()
     {
-        
+        if (accionPausa.WasPressedThisFrame() && !pausado)
+        {
+            Time.timeScale = 0;
+            InputSystem.actions.actionMaps[0].Disable();
+            pausado = true;
+        }
+        else if (accionPausa.WasPressedThisFrame() && pausado)
+        {
+            Time.timeScale = 1;
+            InputSystem.actions.actionMaps[0].Enable();
+            pausado = false;
+        }
     }
 
     public void SetVida(int vida)
